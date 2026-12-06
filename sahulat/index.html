@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sahulat – Everyday services, one place</title>
+    <meta name="description" content="Book home services, health appointments, bills and tutoring in Urdu or English.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: { sg: '#1E7A3E', sf: '#2E9B4F', sb: '#1D5FA8', ink: '#0F2A4A', mint: '#F3F8F4', body: '#2B3644' }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="font-sans text-body bg-white antialiased overflow-x-hidden">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to
+        content</a>
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <a href="#/" class="flex items-center gap-2 font-bold text-xl text-ink" aria-label="Sahulat home">
+                <span class="grid place-items-center w-9 h-9 rounded-xl bg-sg text-white">S</span>Sahulat
+            </a>
+            <nav class="hidden md:flex items-center gap-1" aria-label="Main">
+                <a data-nav="home" href="#/" class="nav-link" data-i18n="nav_home">Home</a>
+                <a data-nav="providers" href="#/providers" class="nav-link" data-i18n="nav_providers">Providers</a>
+                <a data-nav="bookings" href="#/bookings" class="nav-link" data-i18n="nav_bookings">My Bookings</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button id="langBtn" class="btn-outline text-sm" aria-label="Switch language">اردو</button>
+                <button id="menuBtn" class="md:hidden btn-outline px-3" aria-label="Menu"
+                    aria-expanded="false">☰</button>
+            </div>
+        </div>
+        <nav id="mobileNav" class="hidden md:hidden border-t border-gray-200 bg-white px-4 py-2 flex-col"
+            aria-label="Mobile">
+            <a href="#/" class="nav-link block" data-i18n="nav_home">Home</a>
+            <a href="#/providers" class="nav-link block" data-i18n="nav_providers">Providers</a>
+            <a href="#/bookings" class="nav-link block" data-i18n="nav_bookings">My Bookings</a>
+        </nav>
+    </header>
+
+    <main id="main" class="min-h-[70vh]"></main>
+
+    <footer class="bg-ink text-white/80 mt-16">
+        <div class="max-w-6xl mx-auto px-4 py-10 grid gap-6 sm:grid-cols-3 text-sm">
+            <div>
+                <div class="font-bold text-white text-lg mb-2">Sahulat</div>One place for everyday services in Pakistan.
+            </div>
+            <div>
+                <div class="font-semibold text-white mb-2">Services</div>Home Services · Health · Bills &amp; Top-ups ·
+                Education
+            </div>
+            <div>
+                <div class="font-semibold text-white mb-2">Contact</div>help@sahulat.pk<br>Karachi, Pakistan
+            </div>
+        </div>
+        <div class="border-t border-white/10 text-center text-xs py-4">© 2026 Sahulat · FemHack demo (proposed brand)
+        </div>
+    </footer>
+
+    <div id="modal" class="hidden fixed inset-0 z-50 bg-ink/60 p-3 sm:p-6 overflow-y-auto" role="dialog"
+        aria-modal="true">
+        <div id="modalBox" class="bg-white rounded-2xl max-w-lg mx-auto my-4 shadow-xl modal-in"></div>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

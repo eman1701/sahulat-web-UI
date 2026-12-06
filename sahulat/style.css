@@ -1,0 +1,124 @@
+.nav-link {
+    padding: .5rem .9rem;
+    border-radius: .75rem;
+    font-weight: 600;
+    color: #2B3644;
+    transition: background .15s
+}
+
+.nav-link:hover {
+    background: #F3F8F4
+}
+
+.nav-link.active {
+    background: #F3F8F4;
+    color: #1E7A3E
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    background: #1E7A3E;
+    color: #fff;
+    font-weight: 600;
+    padding: .65rem 1.1rem;
+    border-radius: .75rem;
+    transition: background .15s, transform .1s
+}
+
+.btn:hover {
+    background: #2E9B4F
+}
+
+.btn:active {
+    transform: scale(.98)
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #1D5FA8;
+    color: #1D5FA8;
+    font-weight: 600;
+    padding: .5rem 1rem;
+    border-radius: .75rem;
+    background: #fff
+}
+
+.btn-outline:hover {
+    background: #eef4fb
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e3e8e5;
+    border-radius: 1rem;
+    padding: 1.25rem
+}
+
+.chip {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .2rem .6rem;
+    border-radius: 999px
+}
+
+.field {
+    width: 100%;
+    border: 1.5px solid #cfd8d3;
+    border-radius: .75rem;
+    padding: .6rem .8rem;
+    background: #fff;
+    color: #2B3644
+}
+
+.field.bad {
+    border-color: #c0392b;
+    background: #fff6f5
+}
+
+.err {
+    color: #b3261e;
+    font-size: .8rem;
+    margin-top: .25rem
+}
+
+.hero-bg {
+    background: radial-gradient(circle at 85% 10%, #2E9B4F 0, transparent 45%), linear-gradient(135deg, #1E7A3E, #0F2A4A)
+}
+
+.modal-in {
+    animation: pop .2s ease-out
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+:focus-visible {
+    outline: 3px solid #1D5FA8;
+    outline-offset: 2px
+}
+
+[dir=rtl] body {
+    font-family: 'Noto Nastaliq Urdu', 'Inter', serif
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
