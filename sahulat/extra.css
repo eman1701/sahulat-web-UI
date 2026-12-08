@@ -1,0 +1,28 @@
+/* Selectable provider card (used in the booking form) */
+.pick {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    border: 1.5px solid #cfd8d3;
+    border-radius: .75rem;
+    padding: .7rem .9rem;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .15s, background .15s
+}
+
+.pick:hover {
+    border-color: #2E9B4F
+}
+
+.pick:has(:checked) {
+    border-color: #1E7A3E;
+    background: #F3F8F4
+}
+
+.pick input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: #1E7A3E;
+    flex-shrink: 0
+}

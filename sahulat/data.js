@@ -1,4 +1,3 @@
-// Fallback data (used when providers.json is not found). Replace by dropping the official providers.json beside index.html.
 const P = (id, name, service, category, areas, rating, reviews, exp, min, max, bio, verified = true) => ({ id, name, service, category, areas, rating, reviews, exp, min, max, bio, verified });
 window.PROVIDERS = [
     P(1, "Ahmed Raza", "AC Technician", "Home Services", ["DHA", "Clifton"], 4.8, 212, 9, 1500, 4500, "Installation, gas refill and servicing for all split and window ACs."),

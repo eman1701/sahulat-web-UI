@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css" >
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -20,7 +21,6 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body class="font-sans text-body bg-white antialiased overflow-x-hidden">
@@ -51,7 +51,278 @@
         </nav>
     </header>
 
+
     <main id="main" class="min-h-[70vh]"></main>
+
+        <!-- ===== REVIEWS SECTION ===== -->
+    <section id="reviews" class="max-w-6xl mx-auto px-4 mt-16">
+        <div>
+            <h2 class="text-2xl font-bold text-ink">What our customers say</h2>
+            <p class="text-sm text-gray-600 mt-1">
+                <span class="text-amber-500">★</span> <b>4.8</b> average ·
+                <span id="reviewCount">4</span> reviews
+            </p>
+        </div>
+
+        <!-- Existing reviews -->
+        <div id="reviewList" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <article class="card flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-green-50 text-sg grid place-items-center font-bold">FK</div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-ink truncate">Fatima Khan</h3>
+                        <p class="text-xs text-gray-500">DHA, Karachi</p>
+                    </div>
+                </div>
+                <p class="text-amber-500">★★★★★</p>
+                <p class="text-sm">The AC technician arrived on time and fixed everything in one visit. Very polite.</p>
+            </article>
+
+            <article class="card flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-50 text-sb grid place-items-center font-bold">AH</div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-ink truncate">Ali Hassan</h3>
+                        <p class="text-xs text-gray-500">Gulshan, Karachi</p>
+                    </div>
+                </div>
+                <p class="text-amber-500">★★★★★</p>
+                <p class="text-sm">Booked a doctor consultation in two minutes. Great experience from start to finish.
+                </p>
+            </article>
+
+            <article class="card flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-700 grid place-items-center font-bold">SM
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-ink truncate">Sana Malik</h3>
+                        <p class="text-xs text-gray-500">Clifton, Karachi</p>
+                    </div>
+                </div>
+                <p class="text-amber-500">★★★★<span class="text-gray-300">★</span></p>
+                <p class="text-sm">My son's maths tutor is excellent. His grades have improved a lot this term.</p>
+            </article>
+
+            <article class="card flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-700 grid place-items-center font-bold">
+                        UR</div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-ink truncate">Usman Raza</h3>
+                        <p class="text-xs text-gray-500">PECHS, Karachi</p>
+                    </div>
+                </div>
+                <p class="text-amber-500">★★★★★</p>
+                <p class="text-sm">Paid all my utility bills in one place. Saved me a lot of time and queues.</p>
+            </article>
+        </div>
+
+        <!-- Add review (opens/closes with no JS) -->
+        <details id="reviewBox" class="card mt-6">
+            <summary class="btn cursor-pointer list-none w-full sm:w-auto">✍️ Add your review</summary>
+
+            <form id="reviewForm" class="mt-5 grid gap-4 max-w-2xl" novalidate>
+                <div>
+                    <label for="rv_name" class="text-sm font-semibold text-ink">Your name</label>
+                    <input id="rv_name" class="field mt-1" autocomplete="name" placeholder="e.g. Ayesha Khan">
+                </div>
+
+                <div>
+                    <span class="text-sm font-semibold text-ink">Your rating</span>
+                    <!-- CSS-only stars: radios are in order 5→1, shown 1→5 using flex-row-reverse -->
+                    <div class="mt-1 flex flex-row-reverse justify-end gap-1 text-3xl">
+                        <input type="radio" id="st5" name="rating" value="5" class="sr-only">
+                        <label for="st5" title="5 stars"
+                            class="cursor-pointer text-gray-300 hover:text-amber-500 [label:hover~&]:text-amber-500 [input:checked~&]:text-amber-500">★</label>
+                        <input type="radio" id="st4" name="rating" value="4" class="sr-only">
+                        <label for="st4" title="4 stars"
+                            class="cursor-pointer text-gray-300 hover:text-amber-500 [label:hover~&]:text-amber-500 [input:checked~&]:text-amber-500">★</label>
+                        <input type="radio" id="st3" name="rating" value="3" class="sr-only">
+                        <label for="st3" title="3 stars"
+                            class="cursor-pointer text-gray-300 hover:text-amber-500 [label:hover~&]:text-amber-500 [input:checked~&]:text-amber-500">★</label>
+                        <input type="radio" id="st2" name="rating" value="2" class="sr-only">
+                        <label for="st2" title="2 stars"
+                            class="cursor-pointer text-gray-300 hover:text-amber-500 [label:hover~&]:text-amber-500 [input:checked~&]:text-amber-500">★</label>
+                        <input type="radio" id="st1" name="rating" value="1" class="sr-only">
+                        <label for="st1" title="1 star"
+                            class="cursor-pointer text-gray-300 hover:text-amber-500 [label:hover~&]:text-amber-500 [input:checked~&]:text-amber-500">★</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="rv_text" class="text-sm font-semibold text-ink">Your review</label>
+                    <textarea id="rv_text" rows="3" class="field mt-1"
+                        placeholder="Tell us about your experience"></textarea>
+                </div>
+
+                <p id="rv_err" class="err" role="alert"></p>
+                <button type="submit" class="btn w-full sm:w-auto">Submit review</button>
+            </form>
+        </details>
+
+        <p id="rv_ok" class="hidden mt-4 card bg-green-50 text-sg font-semibold text-center">Thank you! Your review has
+            been added.</p>
+    </section>
+
+    <!-- Template used by js/reviews.js for newly added reviews -->
+    <template id="reviewTpl">
+        <article class="card flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+                <div data-r="initials"
+                    class="w-10 h-10 rounded-full bg-green-50 text-sg grid place-items-center font-bold"></div>
+                <div class="min-w-0">
+                    <h3 data-r="name" class="font-bold text-ink truncate"></h3>
+                    <p class="text-xs text-gray-500">Just now</p>
+                </div>
+            </div>
+            <p data-r="stars" class="text-amber-500"></p>
+            <p data-r="text" class="text-sm break-words"></p>
+        </article>
+    </template>
+
+    <!-- ===== DIRECT BOOKING SECTION ===== -->
+    <section id="direct-booking" class="max-w-6xl mx-auto px-4 mt-16">
+        <div class="card sm:p-8">
+            <h2 class="text-2xl font-bold text-ink">Book directly</h2>
+            <p class="text-sm text-gray-600 mt-1">Select one or more providers, then fill in your details.</p>
+
+            <form id="directForm" class="mt-6 space-y-6" novalidate>
+
+                <!-- Provider checkboxes -->
+                <div>
+                    <p class="text-sm font-semibold text-ink mb-3">Choose provider(s)</p>
+
+                    <fieldset class="mb-4">
+                        <legend class="chip bg-green-100 text-sg mb-2">Home Services</legend>
+                        <div class="grid sm:grid-cols-2 gap-2">
+                            <label class="pick"><input type="checkbox" name="provider" value="1" data-name="Ahmed Raza"
+                                    data-service="AC Technician"><span class="min-w-0 text-sm"><b class="text-ink">Ahmed
+                                        Raza</b><br>AC Technician</span></label>
+                            <label class="pick"><input type="checkbox" name="provider" value="2"
+                                    data-name="Bilal Electric Works" data-service="Electrician"><span
+                                    class="min-w-0 text-sm"><b class="text-ink">Bilal Electric
+                                        Works</b><br>Electrician</span></label>
+                            <label class="pick"><input type="checkbox" name="provider" value="3"
+                                    data-name="Sana Cleaning Co." data-service="Home Deep Cleaning"><span
+                                    class="min-w-0 text-sm"><b class="text-ink">Sana Cleaning Co.</b><br>Home Deep
+                                    Cleaning</span></label>
+                            <label class="pick"><input type="checkbox" name="provider" value="4"
+                                    data-name="Rizwan Plumbing" data-service="Plumber"><span class="min-w-0 text-sm"><b
+                                        class="text-ink">Rizwan Plumbing</b><br>Plumber</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-4">
+                        <legend class="chip bg-blue-100 text-sb mb-2">Health</legend>
+                        <div class="grid sm:grid-cols-2 gap-2">
+                            <label class="pick"><input type="checkbox" name="provider" value="5"
+                                    data-name="Dr. Ayesha Khan" data-service="General Physician"><span
+                                    class="min-w-0 text-sm"><b class="text-ink">Dr. Ayesha Khan</b><br>General
+                                    Physician</span></label>
+                            <label class="pick"><input type="checkbox" name="provider" value="6"
+                                    data-name="Dr. Imran Siddiqui" data-service="Dermatologist"><span
+                                    class="min-w-0 text-sm"><b class="text-ink">Dr. Imran
+                                        Siddiqui</b><br>Dermatologist</span></label>
+                            <label class="pick"><input type="checkbox" name="provider" value="7"
+                                    data-name="CareNow Home Lab" data-service="Home Lab Tests"><span
+                                    class="min-w-0 text-sm"><b class="text-ink">CareNow Home Lab</b><br>Home Lab
+                                    Tests</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-4">
+                        <legend class="chip bg-amber-100 text-amber-800 mb-2">Bills &amp; Top-ups</legend>
+                        <div class="grid sm:grid-cols-2 gap-2">
+                            <label class="pick"><input type="checkbox" name="provider" value="8"
+                                    data-name="PayEasy Agent" data-service="Utility Bill Payments"><span
+                                    class="min-w-0 text-sm"><b class="text-ink">PayEasy Agent</b><br>Utility Bill
+                                    Payments</span></label>
+                            <label class="pick"><input type="checkbox" name="provider" value="9" data-name="Top-up Hub"
+                                    data-service="Mobile &amp; Internet Top-ups"><span class="min-w-0 text-sm"><b
+                                        class="text-ink">Top-up Hub</b><br>Mobile &amp; Internet Top-ups</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="chip bg-purple-100 text-purple-700 mb-2">Education</legend>
+                        <div class="grid sm:grid-cols-2 gap-2">
+                            <label class="pick"><input type="checkbox" name="provider" value="10"
+                                    data-name="Ms. Hina Farooq" data-service="Math &amp; Physics Tutor"><span
+                                    class="min-w-0 text-sm"><b class="text-ink">Ms. Hina Farooq</b><br>Math &amp;
+                                    Physics Tutor</span></label>
+                            <label class="pick"><input type="checkbox" name="provider" value="11"
+                                    data-name="Sir Danish Academy" data-service="English &amp; IELTS Coach"><span
+                                    class="min-w-0 text-sm"><b class="text-ink">Sir Danish Academy</b><br>English &amp;
+                                    IELTS Coach</span></label>
+                            <label class="pick"><input type="checkbox" name="provider" value="12" data-name="Qari Yusuf"
+                                    data-service="Quran Teacher"><span class="min-w-0 text-sm"><b class="text-ink">Qari
+                                        Yusuf</b><br>Quran Teacher</span></label>
+                        </div>
+                    </fieldset>
+                    <p id="db_provider_err" class="err" role="alert"></p>
+                </div>
+
+                <!-- Customer details -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="db_name" class="text-sm font-semibold text-ink">Full name</label>
+                        <input id="db_name" class="field mt-1" autocomplete="name">
+                        <p id="db_name_err" class="err" role="alert"></p>
+                    </div>
+                    <div>
+                        <label for="db_phone" class="text-sm font-semibold text-ink">Phone number</label>
+                        <input id="db_phone" class="field mt-1" inputmode="tel" placeholder="03XX XXXXXXX"
+                            autocomplete="tel">
+                        <p id="db_phone_err" class="err" role="alert"></p>
+                    </div>
+                    <div>
+                        <label for="db_area" class="text-sm font-semibold text-ink">Area</label>
+                        <select id="db_area" class="field mt-1">
+                            <option value="">Select area</option>
+                            <option>DHA</option>
+                            <option>Clifton</option>
+                            <option>Gulshan</option>
+                            <option>PECHS</option>
+                            <option>North Nazimabad</option>
+                        </select>
+                        <p id="db_area_err" class="err" role="alert"></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="db_date" class="text-sm font-semibold text-ink">Date</label>
+                            <input id="db_date" type="date" class="field mt-1">
+                            <p id="db_date_err" class="err" role="alert"></p>
+                        </div>
+                        <div>
+                            <label for="db_slot" class="text-sm font-semibold text-ink">Time slot</label>
+                            <select id="db_slot" class="field mt-1">
+                                <option value="">Select</option>
+                                <option>09:00 – 11:00</option>
+                                <option>11:00 – 13:00</option>
+                                <option>14:00 – 16:00</option>
+                                <option>16:00 – 18:00</option>
+                                <option>18:00 – 20:00</option>
+                            </select>
+                            <p id="db_slot_err" class="err" role="alert"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="db_notes" class="text-sm font-semibold text-ink">Notes</label>
+                    <textarea id="db_notes" rows="3" class="field mt-1" placeholder="Describe what you need"></textarea>
+                    <p id="db_notes_err" class="err" role="alert"></p>
+                </div>
+
+                <button type="submit" class="btn w-full sm:w-auto">Confirm booking</button>
+            </form>
+
+            <div id="db_ok" class="hidden mt-5 rounded-xl bg-green-50 text-sg p-4 text-center font-semibold"
+                role="status"></div>
+        </div>
+    </section>
 
     <footer class="bg-ink text-white/80 mt-16">
         <div class="max-w-6xl mx-auto px-4 py-10 grid gap-6 sm:grid-cols-3 text-sm">
@@ -76,6 +347,8 @@
     </div>
     <script src="data.js"></script>
     <script src="app.js"></script>
+    <script src="reviews.js"></script>
+    <script src="booking-section.js"></script>
 </body>
 
 </html>
